@@ -1,0 +1,15 @@
+CÀI ĐẶT (máy chủ có Python 3.10+)
+1. pip install -r requirements.txt
+2. Đặt biến môi trường:
+   ANTHROPIC_API_KEY = khoá API (đăng ký tại Claude Platform, tính phí theo lượng dùng)
+   ADMIN_USER, ADMIN_PASSWORD (mặc định PX05 / 2805, nên đổi mật khẩu dài trước khi đưa ra Internet)
+3. python app.py  ->  mở http://<địa-chỉ-máy-chủ>:8000
+Đưa ra Internet: đặt sau máy chủ proxy có HTTPS (Nginx, IIS), rồi đặt HTTPS=1 và TRUST_PROXY=1.
+Sao lưu định kỳ tệp data/tailieu.json.
+
+ĐƯA LÊN RENDER.COM (có đường link công khai)
+1. Giải nén, tải mã lên một kho GitHub để chế độ riêng tư (Private).
+2. Render: New > Web Service > chọn kho. Build: pip install -r requirements.txt   Start: python app.py
+3. Chọn gói trả phí, thêm Persistent Disk, Mount Path: /var/data
+4. Environment: ANTHROPIC_API_KEY, ADMIN_PASSWORD (mật khẩu mới, dài), DATA_DIR=/var/data, HTTPS=1, TRUST_PROXY=1
+5. Deploy, mở link .onrender.com, đăng nhập Admin và nạp tài liệu.
